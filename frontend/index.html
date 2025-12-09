@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepGuard - Deepfake Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>=á DeepGuard</h1>
+            <p class="subtitle">Audio & Video Deepfake Detection System</p>
+        </header>
+
+        <main>
+            <!-- Health Status Section -->
+            <section class="status-section">
+                <h2>System Status</h2>
+                <div id="healthStatus" class="status-box">
+                    <p>Loading...</p>
+                </div>
+                <button onclick="checkHealth()" class="btn btn-secondary">Refresh Status</button>
+            </section>
+
+            <!-- Audio Detection Section -->
+            <section class="detection-section">
+                <h2><µ Audio Deepfake Detection</h2>
+                <p class="description">Upload a WAV audio file to check if it's a deepfake</p>
+
+                <div class="upload-area">
+                    <input type="file" id="audioFile" accept=".wav" onchange="handleAudioFileSelect(event)">
+                    <label for="audioFile" class="file-label">
+                        <span class="upload-icon">=Á</span>
+                        <span id="audioFileName">Choose WAV file</span>
+                    </label>
+                </div>
+
+                <button onclick="predictAudio()" class="btn btn-primary" id="audioBtn">Analyze Audio</button>
+
+                <div id="audioResult" class="result-box hidden">
+                    <h3>Results</h3>
+                    <div class="result-content">
+                        <div class="probability-bar">
+                            <div class="probability-fill" id="audioProbBar"></div>
+                        </div>
+                        <p class="probability-text">
+                            Deepfake Probability: <strong id="audioProbValue">0%</strong>
+                        </p>
+                        <p class="verdict" id="audioVerdict"></p>
+                    </div>
+                </div>
+
+                <div id="audioError" class="error-box hidden"></div>
+            </section>
+
+            <!-- Video Detection Section -->
+            <section class="detection-section">
+                <h2><¬ Video Deepfake Detection</h2>
+                <p class="description">Upload an MP4 video file to check if it's a deepfake</p>
+
+                <div class="upload-area">
+                    <input type="file" id="videoFile" accept=".mp4,.avi" onchange="handleVideoFileSelect(event)">
+                    <label for="videoFile" class="file-label">
+                        <span class="upload-icon">=Á</span>
+                        <span id="videoFileName">Choose MP4/AVI file</span>
+                    </label>
+                </div>
+
+                <button onclick="predictVideo()" class="btn btn-primary" id="videoBtn">Analyze Video</button>
+
+                <div id="videoResult" class="result-box hidden">
+                    <h3>Results</h3>
+                    <div class="result-content">
+                        <div class="probability-bar">
+                            <div class="probability-fill" id="videoProbBar"></div>
+                        </div>
+                        <p class="probability-text">
+                            Deepfake Probability: <strong id="videoProbValue">0%</strong>
+                        </p>
+                        <p class="verdict" id="videoVerdict"></p>
+                    </div>
+                </div>
+
+                <div id="videoError" class="error-box hidden"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>DeepGuard v1.0.0 | Built with FastAPI & TensorFlow</p>
+            <p class="disclaimer">  For demonstration purposes. Replace dummy models with trained models for production use.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
